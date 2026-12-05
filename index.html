@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SK AI Studio</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#f4f6ff}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #28304a}
+.logo{font-size:22px;font-weight:800;color:#a9b8ff}.tag{color:#aeb8d5;font-size:13px}
+main{max-width:900px;margin:48px auto;padding:0 20px}.hero{text-align:center;margin-bottom:30px}
+h1{font-size:clamp(32px,6vw,54px);margin:0 0 12px}.hero p{color:#aeb8d5;line-height:1.6}
+.panel{background:#141c32;border:1px solid #293654;border-radius:18px;padding:22px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.tabs button,.action{border:0;border-radius:10px;padding:12px 15px;background:#283653;color:white;cursor:pointer}
+.tabs button.active,.action{background:#667cff;color:white}
+label{display:block;margin:16px 0 8px;color:#dce3ff}textarea,select{width:100%;padding:14px;border-radius:10px;border:1px solid #344363;background:#0c1428;color:white;font:inherit}
+textarea{min-height:120px;resize:vertical}.controls{display:flex;gap:12px;flex-wrap:wrap}.controls select{flex:1;min-width:140px}
+input[type=file]{margin:12px 0;color:#cbd4ef}.action{margin-top:16px;font-weight:700}
+#preview{max-width:100%;max-height:280px;display:none;margin-top:14px;border-radius:12px}
+.note{color:#9daaca;font-size:13px;line-height:1.5;margin-top:18px}
+footer{text-align:center;color:#7f8bad;padding:35px}
+</style>
+</head>
+<body>
+<header><div class="logo">✦ SK AI Studio</div><div class="tag">Create • Imagine • Inspire</div></header>
+<main>
+<section class="hero"><h1>Bring Your Ideas to Life</h1><p>Create stunning AI images and videos from your imagination. Choose a creation mode and describe what you want to make.</p></section>
+<section class="panel">
+<div class="tabs">
+<button class="active" data-mode="AI Photo">AI Photo</button>
+<button data-mode="Text to Video">Text to Video</button>
+<button data-mode="Image to Video">Image to Video</button>
+<button data-mode="Text to Image">Text to Image</button>
+</div>
+<label for="prompt">Describe your creation</label>
+<textarea id="prompt" placeholder="Example: A cinematic sunset over a futuristic city..."></textarea>
+<label for="image">Upload an image (for Image to Video)</label>
+<input id="image" type="file" accept="image/*">
+<img id="preview" alt="Selected image preview">
+<div class="controls">
+<select aria-label="Aspect ratio"><option>16:9 Landscape</option><option>9:16 Portrait</option><option>1:1 Square</option></select>
+<select aria-label="Quality"><option>Standard preview</option><option>High quality (when supported)</option></select>
+</div>
+<button class="action" id="create">Create preview</button>
+<p id="status" class="note">Demo interface only: AI generation is not connected yet. A secure server and AI provider API are needed to generate real images or videos.</p>
+</section>
+</main>
+<footer>© 2026 SK AI Studio</footer>
+<script>
+let mode="AI Photo";
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");mode=b.dataset.mode;
+}));
+document.getElementById("image").addEventListener("change",e=>{
+ const f=e.target.files[0];if(!f)return;
+ const img=document.getElementById("preview");img.src=URL.createObjectURL(f);img.style.display="block";
+});
+document.getElementById("create").addEventListener("click",()=>{
+ const p=document.getElementById("prompt").value.trim();
+ document.getElementById("status").textContent=p?
+ `Your ${mode} request is ready as a demo. Real AI generation will work after connecting a secure backend and provider.`:
+ "Please enter a description first. This demo does not generate real AI media yet.";
+});
+</script>
+</body>
+</html>
